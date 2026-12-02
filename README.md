@@ -276,3 +276,6 @@ Test ordered incident transitions, invalid timestamps, required corrective-actio
 
 ## Continuous improvement update
 Incident timing now rejects resolution earlier than acknowledgment (both measured from detection); capacity values outside 0–100% are rejected, and simultaneous escalation/watch resources are listed. Browser acceptance still pending.
+
+## Continuous improvement history
+[Improvement log](IMPROVEMENT_LOG.md) — dated changes, scoped QA evidence, unresolved defects and next actions.
