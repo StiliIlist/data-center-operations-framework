@@ -1,5 +1,12 @@
 # Data Center Operations Framework
 
+[Operations Management Portfolio — featured projects](https://github.com/StiliIlist/vendor-scaled-operations-lab-Select-Public./blob/main/PORTFOLIO.md)
+
+**Project type:** Independent technical operations learning prototype; simulated data, not live infrastructure experience.
+
+**Quick review:** [Browser lab source](index.html) · [Dashboard workbook](dashboard/data_center_operations_dashboard.xlsx) · [Metric definitions](dashboard/dashboard_metric_definitions.md)
+
+
 ## Overview
 
 This project demonstrates an end-to-end operations system for managing data center environments using a structured, KPI-driven approach.
