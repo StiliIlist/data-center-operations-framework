@@ -273,3 +273,6 @@ MTTR = total repair time / repair count; MTBF = total operating time / failure c
 
 ### Proposed acceptance tests
 Test ordered incident transitions, invalid timestamps, required corrective-action verification, overdue maintenance, capacity thresholds, CSV export and local reset using fictional data. Independently reconcile dashboard KPI denominators. No real infrastructure controls are connected.
+
+## Continuous improvement update
+Incident timing now rejects resolution earlier than acknowledgment (both measured from detection); capacity values outside 0–100% are rejected, and simultaneous escalation/watch resources are listed. Browser acceptance still pending.
