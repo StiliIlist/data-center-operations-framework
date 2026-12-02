@@ -1,0 +1,24 @@
+import { chromium } from 'playwright';
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import {resolve,extname} from 'node:path';
+const root=process.cwd();
+const server=createServer(async(req,res)=>{try{const path=resolve(root,'.'+new URL(req.url,'http://localhost').pathname);if(!path.startsWith(root+'/')&&path!==root){res.writeHead(403).end();return}const p=path===root?resolve(root,'index.html'):path;const data=await readFile(p);res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.css':'text/css'})[extname(p)]||'application/octet-stream');res.end(data)}catch{res.writeHead(404).end()}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+const page=await browser.newPage({acceptDownloads:true});
+const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('dialog',d=>d.accept());
+const check=(ok,msg)=>{if(!ok)throw Error(msg);console.log('PASS',msg)};
+try{await page.goto('http://127.0.0.1:'+server.address().port+'/');
+await page.locator('[data-panel="incidents"]').click();
+await page.locator('#ack').fill('12');await page.locator('#resolve').fill('5');await page.locator('#run').click();
+check((await page.locator('#incidentOutput').innerText()).includes('at least acknowledgment'),'invalid timing');
+await page.locator('#resolve').fill('30');await page.locator('#run').click();
+check((await page.locator('#incidentOutput').innerText()).includes('Management assessment'),'valid timing');
+await page.locator('[data-panel="capacity"]').click();
+await page.evaluate(()=>{for(const [id,v] of Object.entries({rack:78,power:92,cool:65,threshold:85}))document.getElementById(id).value=v;capacity()});
+const report=await page.locator('#capacityResult').innerText();
+check(report.includes('Power')&&report.includes('Rack'),'simultaneous watch and escalation');
+const download=page.waitForEvent('download');await page.locator('#exportCapacity').click();check((await download).suggestedFilename().endsWith('.csv'),'capacity CSV');
+check(errors.length===0,'no uncaught page errors: '+errors.join('; '));
+}finally{await browser.close();server.close()}
