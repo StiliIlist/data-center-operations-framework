@@ -255,3 +255,21 @@ The interactive lab now includes fictional incident ownership, ordered stage pro
 ## Phase 3 — Preventive maintenance and compliance lab
 
 The new browser module tracks five synthetic preventive-maintenance tasks, inspection owner, due date, inspection date, observation evidence, and statuses (Scheduled, Overdue, Completed, Requires action). It exposes links from three fictional incidents to associated maintenance follow-up tasks; this is a reference-only association, not automatic work-order creation or closure. Dates are evaluated against fixed demo date 2026-10-26 and all edits remain local to the browser. Completion requires inspection date and evidence. Users can reset and export the maintenance register as CSV. The displayed completion count is not a formal regulatory compliance score. Manual cross-browser testing remains pending.
+
+
+## Reviewer guide and file map
+
+![Illustrative dashboard](screenshots/Dashboard_Sceenshot.png)
+
+- [index.html](index.html): browser-based incident, capacity and maintenance training lab.
+- [Dashboard workbook](dashboard/data_center_operations_dashboard.xlsx): spreadsheet KPI reporting; [dashboard requirements](dashboard/dashboard_metric_definitions.md): intended views and filters.
+- [Incident sample](data/incident_log_sample.csv) and [KPI sample](data/kpi_tracker_sample.csv): demonstration records.
+- [Case study](docs/case_study.md), [executive summary](docs/executive_summary.md), [incident scenarios](docs/incident-scenarios.md), [operating model](docs/operating_model.md), [system overview](docs/system_overview.md), [interview positioning](docs/interview_positioning.md): operating context and examples.
+- [Incident report](templates/incident_report_template.md), [PM checklist](templates/preventive_maintenance_checklist.md), [RCA template](templates/root_cause_analysis_template.md): repeatable management controls.
+- [Incident screenshot](screenshots/incident_log.png), [KPI screenshot](screenshots/kpi_tracker.png): visual references. [Roadmap](ROADMAP.md) and [contribution guide](CONTRIBUTING.md): project evolution.
+
+### KPI interpretation (reference definitions, not audited workbook formulas)
+MTTR = total repair time / repair count; MTBF = total operating time / failure count for repairable assets; availability = uptime / observed time. Example: 12 hours of repair across 4 incidents gives MTTR 3 hours. If operating time is 1,000 hours across 4 failures, MTBF is 250 hours. Do not combine incompatible observation windows or infer redundancy performance from these averages alone.
+
+### Proposed acceptance tests
+Test ordered incident transitions, invalid timestamps, required corrective-action verification, overdue maintenance, capacity thresholds, CSV export and local reset using fictional data. Independently reconcile dashboard KPI denominators. No real infrastructure controls are connected.
