@@ -19,6 +19,7 @@ await page.locator('[data-panel="capacity"]').click();
 await page.evaluate(()=>{for(const [id,v] of Object.entries({rack:78,power:92,cool:65,threshold:85}))document.getElementById(id).value=v;capacity()});
 const report=await page.locator('#capacityResult').innerText();
 check(report.includes('Power')&&report.includes('Rack'),'simultaneous watch and escalation');
+await page.screenshot({path:'qa-preview.png',fullPage:true});
 const download=page.waitForEvent('download');await page.locator('#exportCapacity').click();check((await download).suggestedFilename().endsWith('.csv'),'capacity CSV');
 check(errors.length===0,'no uncaught page errors: '+errors.join('; '));
 }finally{await browser.close();server.close()}
