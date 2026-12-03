@@ -7,6 +7,17 @@
 **Quick review:** [Browser lab source](index.html) · [Dashboard workbook](dashboard/data_center_operations_dashboard.xlsx) · [Metric definitions](dashboard/dashboard_metric_definitions.md)
 
 
+## Management case brief
+**Situation / task:** Prioritize incident response, maintenance evidence and capacity exceptions.
+
+**Analysis / solution:** Illustrative KPI dashboard, incident lifecycle, capacity thresholds and preventive maintenance.
+
+**Recommendation / illustrative result:** Escalate high-utilization resources and simultaneously flag watch items; validate chronology before accepting incident assessment.
+
+**Validation and lessons:** Browser smoke passed previously; no actual infrastructure safety or SLA certification.
+
+[Continuous improvement history](IMPROVEMENT_LOG.md)
+
 ## Overview
 
 This project demonstrates an end-to-end operations system for managing data center environments using a structured, KPI-driven approach.
